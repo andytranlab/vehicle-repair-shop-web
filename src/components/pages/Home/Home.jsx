@@ -48,7 +48,7 @@ function Home() {
 
     return (
         <div className='flex flex-row'>
-            <div className='h-full w-60'>
+            <div className='h-full w-60 mt-3'>
                 <ServiceCategory
                     onChooseServiceCategory={handleChooseServiceCategory}
                 />

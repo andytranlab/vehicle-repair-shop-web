@@ -31,18 +31,18 @@ function ServiceCategory({ onChooseServiceCategory, hide }) {
                 className={`text-md mt-2 flex cursor-pointer flex-col gap-y-2 px-2 font-bold text-[#555] ${hide && 'hidden'}`}
             >
                 <p
-                    className='hover:text-primary-supper-light'
+                    className='rounded-lg px-3 py-2 transition-all duration-150 hover:bg-primary hover:text-white'
                     onClick={() =>
                         onChooseServiceCategory && onChooseServiceCategory('#')
                     }
                 >
                     Tất cả
                 </p>
-                {serviceCategories.map(({ id, name }) => {
+                {serviceCategories?.map(({ id, name }) => {
                     return (
                         <p
                             key={id}
-                            className='hover:text-primary-supper-light'
+                            className='rounded-lg px-3 py-2 transition-all duration-150 hover:bg-primary hover:text-white'
                             onClick={() => onChooseServiceCategory(id)}
                         >
                             {name}

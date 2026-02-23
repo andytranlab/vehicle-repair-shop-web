@@ -158,18 +158,24 @@ function Header({ className }) {
     // }, [isSignedIn, user?.role]);
 
     return (
-        <div className={className}>
+        <div
+            className={`flex w-full items-center justify-between gap-4 ${className || ''}`}
+        >
             <Link
                 to='/'
-                className='flex flex-shrink-0 items-center gap-x-2 font-bold text-primary'
+                className='flex items-center gap-x-3 text-xl font-extrabold text-primary transition-all duration-150 hover:opacity-90'
+                style={{ minHeight: '56px' }}
             >
                 <Image
                     src={logo}
                     alt='logo'
-                    className='hidden h-10 text-red-50 sm:block'
+                    className='h-14 w-14 object-contain drop-shadow-md md:h-28 md:w-28'
                 />
+                {/* <span className='hidden text-xl leading-tight tracking-wide md:inline'>
+                    Vehicle Repair
+                </span> */}
             </Link>
-            <div className='relative flex h-full justify-center sm:flex-grow'>
+            <div className='relative flex flex-1 justify-center'>
                 <TippyHeadless
                     interactive
                     offset={[0, 0]}
@@ -214,14 +220,14 @@ function Header({ className }) {
                         </div>
                     )}
                 >
-                    <div className='relative w-full lg:w-[60%]'>
+                    <div className='relative w-full max-w-xl'>
                         {(window.location.pathname === configs.routes.home ||
                             window.location.pathname.startsWith(
                                 '/services'
                             )) && (
                             <input
                                 type='text'
-                                className='h-full w-full rounded-full border-2 border-[#D9D9D9] px-[20px] py-2 font-medium caret-primary placeholder:text-[12px] focus:outline-primary md:placeholder:font-medium lg:placeholder:font-bold'
+                                className='w-full rounded-full border-2 border-primary-light bg-white/80 px-6 py-2 text-base font-medium shadow transition-all duration-150 placeholder:text-gray-400 focus:border-primary focus:outline-none'
                                 placeholder='Tìm kiếm dịch vụ theo tên dịch vụ, loại xe...'
                                 value={inputSearch}
                                 onChange={handleInputSearchChange}
@@ -230,7 +236,7 @@ function Header({ className }) {
                         )}
                         {inputSearch && !isSearching && (
                             <Button
-                                className='absolute right-0 top-1/2 -translate-x-1/2 -translate-y-1/2'
+                                className='absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-transparent p-1 hover:bg-gray-100'
                                 onClick={handleClickClearSearch}
                             >
                                 <CloseIcon className={'h-4'} />
@@ -239,7 +245,7 @@ function Header({ className }) {
                     </div>
                 </TippyHeadless>
             </div>
-            <div className='flex flex-shrink-0 justify-center gap-x-4 lg:gap-x-6'>
+            <div className='flex flex-shrink-0 items-center gap-x-3 md:gap-x-5 lg:gap-x-7'>
                 {/* {(!isSignedIn || user?.role === configs.USER_ROLES.customer) && (
                     <Tippy content='Giỏ hàng'>
                         <div className='relative items-center self-center'>
@@ -269,8 +275,7 @@ function Header({ className }) {
                     <>
                         {user?.role === configs.USER_ROLES.customer && (
                             <Button
-                                className=''
-                                rounded
+                                className='rounded-full bg-primary px-4 py-2 text-base font-semibold text-white shadow transition-all duration-150 hover:bg-primary-dark'
                                 onClick={() => handleClickGoToMyBooking()}
                             >
                                 Dịch vụ của tôi
@@ -279,7 +284,7 @@ function Header({ className }) {
 
                         {user?.role === configs.USER_ROLES.admin && (
                             <Button
-                                rounded
+                                className='rounded-full bg-primary px-4 py-2 text-base font-semibold text-white shadow transition-all duration-150 hover:bg-primary-dark'
                                 onClick={() =>
                                     navigate(
                                         configs.routes.admin.dashboard
@@ -293,7 +298,7 @@ function Header({ className }) {
 
                         {user?.role === configs.USER_ROLES.staff && (
                             <Button
-                                rounded
+                                className='rounded-full bg-primary px-4 py-2 text-base font-semibold text-white shadow transition-all duration-150 hover:bg-primary-dark'
                                 onClick={() =>
                                     navigate(configs.routes.staff.task)
                                 }
@@ -331,7 +336,7 @@ function Header({ className }) {
                                 </div>
                             )}
                         >
-                            <div className='flex size-10 items-center justify-center overflow-hidden rounded-full border-2'>
+                            <div className='flex size-11 items-center justify-center overflow-hidden rounded-full border-2 border-primary bg-white shadow'>
                                 {avatar && avatar.preview ? (
                                     <Image
                                         src={avatar?.preview}
@@ -351,11 +356,16 @@ function Header({ className }) {
                     </>
                 ) : (
                     <>
-                        <Button rounded to='/login'>
+                        <Button
+                            className='rounded-full bg-primary px-4 py-2 text-base font-semibold text-white shadow transition-all duration-150 hover:bg-primary-dark'
+                            to='/login'
+                        >
                             Đăng nhập
                         </Button>
-
-                        <Button textonly to='/register'>
+                        <Button
+                            className='rounded-full border border-primary bg-white px-4 py-2 text-base font-semibold text-primary shadow transition-all duration-150 hover:bg-primary hover:text-white'
+                            to='/register'
+                        >
                             Đăng ký
                         </Button>
                     </>
